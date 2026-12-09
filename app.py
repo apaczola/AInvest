@@ -7,13 +7,39 @@ from modules.ai_service import generate_ai_response
 st.set_page_config(page_title="AInvest Investment Assistant", page_icon="🤖")
 st.title("AInvest")
 
+DISCOVERY_KEYWORDS = [
+    ("debt", "credit", "loan", "emergency fund", "savings buffer"),
+    ("income", "salary", "monthly", "cash flow", "expenses", "rent"),
+    ("invest", "lump sum", "capital", "contribution", "regularly"),
+    ("goal", "retirement", "house", "home", "wealth", "financial security", "financial freedom", "passive income"),
+    ("faith", "religion", "ethical", "esg", "exclude", "values", "halal", "tobacco", "gambling"),
+    ("year", "years", "time horizon", "long term", "short term", "need the money"),
+    ("stock", "stocks", "bond", "bonds", "etf", "fund", "crypto", "knowledge", "beginner", "experienced"),
+    ("investment", "real estate", "insurance", "pension", "brokerage", "retirement account", "life insurance"),
+    ("country", "based in", "broker", "bank account", "platform", "15%", "20%", "risk"),
+]
+
+def update_discovery_progress(answer: str) -> None:
+    """Marks checklist areas as completed when an answer mentions a matching topic."""
+    if "discovery_completed" not in st.session_state:
+        st.session_state.discovery_completed = [False] * len(DISCOVERY_KEYWORDS)
+
+    normalized_answer = answer.lower()
+    for index, keywords in enumerate(DISCOVERY_KEYWORDS):
+        if any(keyword in normalized_answer for keyword in keywords):
+            st.session_state.discovery_completed[index] = True
+
+if "discovery_completed" not in st.session_state:
+    st.session_state.discovery_completed = [False] * len(DISCOVERY_KEYWORDS)
+
 # --- SIDEBAR: Model & User Profile ---
-user_data = render_sidebar()
+user_data = render_sidebar(st.session_state.discovery_completed)
 
 with st.sidebar:
     st.divider()
     if st.button("🔄 Start New Discovery Chat", use_container_width=True):
         st.session_state.messages = []
+        st.session_state.discovery_completed = [False] * len(DISCOVERY_KEYWORDS)
         st.rerun()
 
 # --- BUILD SYSTEM INSTRUCTION ---
@@ -42,6 +68,7 @@ for message in st.session_state.messages:
 if prompt := st.chat_input("Type your answer here..."):
     # 1. Add and display user message
     st.session_state.messages.append({"role": "user", "content": prompt})
+    update_discovery_progress(prompt)
     with st.chat_message("user"):
         st.markdown(prompt)
 

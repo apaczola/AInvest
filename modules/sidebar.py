@@ -1,6 +1,38 @@
 import streamlit as st
 
-def render_sidebar() -> dict:
+DISCOVERY_AREAS = [
+    "Financial Foundation",
+    "Income & Cash Flow",
+    "Investable Capital",
+    "Investment Goals",
+    "Values & Preferences",
+    "Time Horizon",
+    "Financial Knowledge",
+    "Existing Investments",
+    "Accounts & Risk Comfort",
+]
+
+
+def render_discovery_progress(completed: list[bool] | None = None) -> None:
+    """Renders the discovery checklist and overall completion progress."""
+    completed = completed or [False] * len(DISCOVERY_AREAS)
+    completed_count = sum(bool(value) for value in completed)
+    total = len(DISCOVERY_AREAS)
+
+    st.divider()
+    st.header("🧭 Discovery Progress")
+    st.caption(f"{completed_count} of {total} areas completed")
+    st.progress(completed_count / total)
+
+    for index, area in enumerate(DISCOVERY_AREAS):
+        is_complete = bool(completed[index]) if index < len(completed) else False
+        icon = "✅" if is_complete else "⬜"
+        status = "Completed" if is_complete else "Pending"
+        st.markdown(f"{icon} **{index + 1}. {area}**")
+        st.caption(status)
+
+
+def render_sidebar(discovery_completed: list[bool] | None = None) -> dict:
     """Renders the sidebar UI and returns the model selection and user profile."""
     with st.sidebar:
         st.header("⚙️ Settings")
@@ -22,6 +54,7 @@ def render_sidebar() -> dict:
         )
         children = st.number_input("Number of Children", min_value=0, max_value=20, value=0, step=1)
         religion = st.text_input("Religion / Worldview (optional)", placeholder="e.g. Christian, Secular, etc.")
+        render_discovery_progress(discovery_completed)
 
     return {
         "selected_model": selected_model,
