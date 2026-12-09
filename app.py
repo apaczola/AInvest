@@ -28,8 +28,7 @@ if "messages" not in st.session_state or len(st.session_state.messages) == 0:
             "content": (
                 f"Hello{greeting_name}! 👋 I'm AInvest. Before I suggest any investment options, "
                 "I'd like to ask you a few quick questions to understand your financial foundation.\n\n"
-                "To start: **Do you currently have any debt** (like credit cards or personal loans), "
-                "and **do you have emergency savings** set aside for unexpected expenses?"
+                "To start: **What would you like to achieve with your investments?** (like financial security or wealth growth or retirement)"
             )
         }
     ]

@@ -15,6 +15,7 @@ def render_sidebar() -> dict:
         
         name = st.text_input("Name", placeholder="e.g. John Doe")
         age = st.number_input("Age", min_value=18, max_value=120, value=30, step=1)
+        tax_residency = st.text_input("Country", placeholder="e.g. New Zealand")
         marital_status = st.selectbox(
             "Marital Status",
             ["Prefer not to say", "Single", "Married", "In a relationship", "Divorced", "Widowed"]
@@ -29,4 +30,5 @@ def render_sidebar() -> dict:
         "marital_status": marital_status,
         "children": children,
         "religion": religion,
+        "taxResidency": tax_residency,
     }
