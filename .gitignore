@@ -1,4 +1,4 @@
 .env
 venv/
 
-local_stuff.txt
+/local_stuff.txt
