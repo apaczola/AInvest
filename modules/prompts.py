@@ -1,3 +1,6 @@
+PHASE_2_COMPLETE_MARKER = "<!-- AINVEST_PHASE_2_COMPLETE -->"
+
+
 def build_system_instruction(profile: dict) -> str:
     """Builds a dynamic, multi-stage discovery and advisory system instruction."""
     name = profile.get("name")
@@ -61,4 +64,8 @@ Only move to Phase 2 AFTER you have gathered answers to all discovery areas abov
 2. Address foundational steps first if needed (e.g., clearing high-interest debt, building emergency savings, or reviewing insurance gaps before taking market risk).
 3. Suggest educational investment strategies and asset types that match their **exact knowledge level** (e.g., keeping things simple with diversified funds if they are beginners, or discussing broader options if experienced), **existing platforms**, **time horizon**, and **religious/ethical preferences**.
 4. Include a brief, clear note that these insights are for educational planning purposes and not licensed personal financial advice.
+
+After completing the full Phase 2 summary and educational plan, append this exact marker on its own final line:
+{PHASE_2_COMPLETE_MARKER}
+Do not include this marker in Phase 1 responses.
 """
